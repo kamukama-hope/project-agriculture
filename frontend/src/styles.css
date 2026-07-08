@@ -1,0 +1,99 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Libre Baskerville", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-moss: var(--moss);
+  --color-leaf: var(--leaf);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Forest & Moss palette */
+  --background: oklch(0.985 0.01 120);
+  --foreground: oklch(0.22 0.04 150);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.04 150);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 150);
+
+  --primary: oklch(0.32 0.07 152);          /* deep forest #1a3c2a */
+  --primary-foreground: oklch(0.985 0.01 120);
+
+  --secondary: oklch(0.94 0.03 140);
+  --secondary-foreground: oklch(0.32 0.07 152);
+
+  --muted: oklch(0.95 0.02 130);
+  --muted-foreground: oklch(0.45 0.04 145);
+
+  --accent: oklch(0.78 0.08 142);            /* sage #a0c49d */
+  --accent-foreground: oklch(0.22 0.04 150);
+
+  --moss: oklch(0.45 0.08 148);              /* #2d5a3d */
+  --leaf: oklch(0.62 0.08 145);              /* #5a8a5c */
+
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0.02 135);
+  --input: oklch(0.92 0.02 135);
+  --ring: oklch(0.45 0.08 148);
+
+  --chart-1: oklch(0.32 0.07 152);
+  --chart-2: oklch(0.45 0.08 148);
+  --chart-3: oklch(0.62 0.08 145);
+  --chart-4: oklch(0.78 0.08 142);
+  --chart-5: oklch(0.55 0.06 90);
+
+  --sidebar: oklch(0.32 0.07 152);
+  --sidebar-foreground: oklch(0.985 0.01 120);
+  --sidebar-primary: oklch(0.78 0.08 142);
+  --sidebar-primary-foreground: oklch(0.22 0.04 150);
+  --sidebar-accent: oklch(0.45 0.08 148);
+  --sidebar-accent-foreground: oklch(0.985 0.01 120);
+  --sidebar-border: oklch(0.4 0.06 150);
+  --sidebar-ring: oklch(0.78 0.08 142);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
