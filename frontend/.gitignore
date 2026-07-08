@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+.tanstack/
+
+# Environment
+.env
+.env.local
+
+# Cache
+.cache/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
