@@ -19,9 +19,9 @@ function About() {
       <main className="container mx-auto px-4 py-20 max-w-3xl">
         <h1 className="font-display text-5xl text-primary">About AgroLink</h1>
         <div className="mt-8 space-y-6 text-foreground/80 text-lg leading-relaxed">
-          <p>AgroLink is a managed agricultural investment program. We close the gap between people with capital and people with land and skill.</p>
-          <p>Investors entrust us with funds. We turn those funds into seeds, fertilizer, and tools, and we deliver them directly to farmers. When the harvest is in, we handle the sale — and we share the proceeds.</p>
-          <p>Every step is recorded in your dashboard. No middlemen, no opaque fees, no surprises.</p>
+          <p>AgroLink is a managed agricultural investment program connecting Uganda's investors with Uganda's farmers. We close the gap between people with capital and people with land and skill.</p>
+          <p>Investors entrust us with funds in Uganda Shillings. We turn those funds into seeds, fertilizer, and tools, and we deliver them directly to Ugandan farmers. When the harvest is in, we handle the sale — and we share the proceeds.</p>
+          <p>Every step is recorded in your dashboard. No middlemen, no opaque fees, no surprises. Just transparent farming investment in Uganda.</p>
         </div>
       </main>
       <SiteFooter />

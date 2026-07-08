@@ -68,9 +68,9 @@ export function InvestorDashboard() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-4">
-        <Stat icon={TrendingUp} label="Total committed" value={`$${committed.toFixed(2)}`} />
-        <Stat icon={Sprout} label="Currently active" value={`$${active.toFixed(2)}`} />
-        <Stat icon={Wallet} label="ROI received" value={`$${earned.toFixed(2)}`} />
+        <Stat icon={TrendingUp} label="Total committed" value={`UGX ${committed.toLocaleString()}`} />
+        <Stat icon={Sprout} label="Currently active" value={`UGX ${active.toLocaleString()}`} />
+        <Stat icon={Wallet} label="ROI received" value={`UGX ${earned.toLocaleString()}`} />
       </div>
 
       <Card>
@@ -78,8 +78,8 @@ export function InvestorDashboard() {
         <CardContent>
           <form onSubmit={submit} className="grid md:grid-cols-3 gap-4">
             <div>
-              <Label htmlFor="amt">Amount (USD)</Label>
-              <Input id="amt" type="number" min="1" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} required />
+              <Label htmlFor="amt">Amount (UGX)</Label>
+              <Input id="amt" type="number" min="1000" step="1000" value={amount} onChange={(e) => setAmount(e.target.value)} required />
             </div>
             <div>
               <Label htmlFor="dur">Duration (months)</Label>
@@ -101,7 +101,7 @@ export function InvestorDashboard() {
         empty="No investments yet."
         rows={investments}
         columns={[
-          { h: "Amount", get: (r) => `$${Number(r.amount).toFixed(2)}` },
+          { h: "Amount", get: (r) => `UGX ${Number(r.amount).toLocaleString()}` },
           { h: "ROI %", get: (r) => `${r.roi_percentage}%` },
           { h: "Duration", get: (r) => `${r.duration_months}m` },
           { h: "Status", get: (r) => <span className="capitalize">{r.status}</span> },
@@ -114,7 +114,7 @@ export function InvestorDashboard() {
         empty="No payouts yet."
         rows={payouts}
         columns={[
-          { h: "Amount", get: (r) => `$${Number(r.amount).toFixed(2)}` },
+          { h: "Amount", get: (r) => `UGX ${Number(r.amount).toLocaleString()}` },
           { h: "Date", get: (r) => new Date(r.paid_at).toLocaleDateString() },
           { h: "Notes", get: (r) => r.notes ?? "—" },
         ]}

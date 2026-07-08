@@ -32,7 +32,7 @@ function Index() {
             Where capital meets cultivation.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">
-            Investors fund. Farmers grow. We supply the tools, sell the harvest, and share the returns — transparently.
+            Supporting Uganda's agriculture. Investors fund. Farmers grow. We supply the tools, sell the harvest, and share the returns — transparently.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">

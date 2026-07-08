@@ -72,7 +72,7 @@ export const signupFn = createServerFn({ method: "POST" })
       return newUser;
     });
 
-    const token = signToken({
+    const token = await signToken({
       userId: user.id,
       email: user.email,
       role: finalRole,
@@ -115,7 +115,7 @@ export const loginFn = createServerFn({ method: "POST" })
       throw new Error("User has no role assigned. Please contact an administrator.");
     }
 
-    const token = signToken({
+    const token = await signToken({
       userId: user.id,
       email: user.email,
       role,

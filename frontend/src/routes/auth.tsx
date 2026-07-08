@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { z } from "zod";
 import { signupFn, loginFn } from "@/lib/server-functions";
 import { Button } from "@/components/ui/button";
@@ -35,9 +35,11 @@ function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [role, setRole] = useState<"farmer" | "investor">("farmer");
 
-  if (!loading && user) {
-    navigate({ to: "/dashboard" });
-  }
+  useEffect(() => {
+    if (!loading && user) {
+      navigate({ to: "/dashboard" });
+    }
+  }, [loading, user, navigate]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

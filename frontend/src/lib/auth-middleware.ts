@@ -25,7 +25,7 @@ export const requireAuth = createMiddleware({ type: "function" }).server(
       throw new Error("Unauthorized: No token provided");
     }
 
-    const decoded = verifyToken(token);
+    const decoded = await verifyToken(token);
     if (!decoded) {
       throw new Error("Unauthorized: Invalid token");
     }

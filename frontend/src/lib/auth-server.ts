@@ -1,7 +1,8 @@
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+import * as jose from "jose";
 
 const JWT_SECRET = process.env.JWT_SECRET || "super-secret-jwt-key-change-this-in-production";
+const secret = new TextEncoder().encode(JWT_SECRET);
 
 export async function hashPassword(password: string): Promise<string> {
   // Use 10 rounds of salting
@@ -18,14 +19,21 @@ export interface JWTPayload {
   role: string;
 }
 
-export function signToken(payload: JWTPayload): string {
+export async function signToken(payload: JWTPayload): Promise<string> {
   // Expire token in 7 days
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
+  const jwt = await new jose.SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("7d")
+    .sign(secret);
+  
+  return jwt;
 }
 
-export function verifyToken(token: string): JWTPayload | null {
+export async function verifyToken(token: string): Promise<JWTPayload | null> {
   try {
-    return jwt.verify(token, JWT_SECRET) as JWTPayload;
+    const { payload } = await jose.jwtVerify(token, secret);
+    return payload as JWTPayload;
   } catch (err) {
     return null;
   }

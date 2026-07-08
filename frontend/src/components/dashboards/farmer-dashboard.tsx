@@ -41,9 +41,9 @@ export function FarmerDashboard() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-4">
-        <StatCard icon={Truck} label="Supplies received (value)" value={`$${totalSupplyValue.toFixed(2)}`} />
-        <StatCard icon={Sprout} label="Harvest revenue" value={`$${totalHarvestRevenue.toFixed(2)}`} />
-        <StatCard icon={Wallet} label="Your earnings" value={`$${totalEarnings.toFixed(2)}`} />
+        <StatCard icon={Truck} label="Supplies received (value)" value={`UGX ${totalSupplyValue.toLocaleString()}`} />
+        <StatCard icon={Sprout} label="Harvest revenue" value={`UGX ${totalHarvestRevenue.toLocaleString()}`} />
+        <StatCard icon={Wallet} label="Your earnings" value={`UGX ${totalEarnings.toLocaleString()}`} />
       </div>
 
       <SectionTable
@@ -53,7 +53,7 @@ export function FarmerDashboard() {
         columns={[
           { h: "Item", get: (r) => r.item },
           { h: "Quantity", get: (r) => `${r.quantity} ${r.unit ?? ""}` },
-          { h: "Value", get: (r) => `$${Number(r.value).toFixed(2)}` },
+          { h: "Value", get: (r) => `UGX ${Number(r.value).toLocaleString()}` },
           { h: "Delivered", get: (r) => r.delivered_at ? new Date(r.delivered_at).toLocaleDateString() : "Pending" },
         ]}
       />
@@ -65,7 +65,7 @@ export function FarmerDashboard() {
         columns={[
           { h: "Crop", get: (r) => r.crop },
           { h: "Quantity", get: (r) => `${r.quantity} ${r.unit ?? ""}` },
-          { h: "Sale", get: (r) => `$${Number(r.sale_amount).toFixed(2)}` },
+          { h: "Sale", get: (r) => `UGX ${Number(r.sale_amount).toLocaleString()}` },
           { h: "Date", get: (r) => new Date(r.harvested_at).toLocaleDateString() },
         ]}
       />
@@ -75,7 +75,7 @@ export function FarmerDashboard() {
         empty="No payouts yet."
         rows={payouts}
         columns={[
-          { h: "Amount", get: (r) => `$${Number(r.amount).toFixed(2)}` },
+          { h: "Amount", get: (r) => `UGX ${Number(r.amount).toLocaleString()}` },
           { h: "Date", get: (r) => new Date(r.paid_at).toLocaleDateString() },
           { h: "Notes", get: (r) => r.notes ?? "—" },
         ]}

@@ -67,9 +67,9 @@ export function AdminDashboard() {
 
       <div className="grid md:grid-cols-4 gap-4">
         <Stat icon={Users} label="Farmers" value={String(farmers.length)} />
-        <Stat icon={TrendingUp} label="Capital invested" value={`$${totalInvested.toFixed(0)}`} />
-        <Stat icon={Sprout} label="Harvest revenue" value={`$${totalRevenue.toFixed(0)}`} />
-        <Stat icon={Wallet} label="Total paid out" value={`$${totalPaid.toFixed(0)}`} />
+        <Stat icon={TrendingUp} label="Capital invested" value={`UGX ${totalInvested.toLocaleString()}`} />
+        <Stat icon={Sprout} label="Harvest revenue" value={`UGX ${totalRevenue.toLocaleString()}`} />
+        <Stat icon={Wallet} label="Total paid out" value={`UGX ${totalPaid.toLocaleString()}`} />
       </div>
 
       <Tabs defaultValue="investments">
@@ -90,7 +90,7 @@ export function AdminDashboard() {
                 <div key={inv.id} className="flex flex-wrap items-center gap-3 border rounded-lg p-3">
                   <div className="flex-1 min-w-[200px]">
                     <div className="font-medium">{userName(inv.investor_id)}</div>
-                    <div className="text-sm text-muted-foreground">${Number(inv.amount).toFixed(2)} · {inv.duration_months}m</div>
+                    <div className="text-sm text-muted-foreground">UGX {Number(inv.amount).toLocaleString()} · {inv.duration_months}m</div>
                   </div>
                   <Select defaultValue={inv.status} onValueChange={async (v) => {
                     try {
@@ -122,7 +122,7 @@ export function AdminDashboard() {
               { h: "Farmer", get: (r) => userName(r.farmer_id) },
               { h: "Item", get: (r) => r.item },
               { h: "Qty", get: (r) => `${r.quantity} ${r.unit ?? ""}` },
-              { h: "Value", get: (r) => `$${Number(r.value).toFixed(2)}` },
+              { h: "Value", get: (r) => `UGX ${Number(r.value).toLocaleString()}` },
               { h: "Delivered", get: (r) => r.delivered_at ? new Date(r.delivered_at).toLocaleDateString() : "—" },
             ]}
           />
@@ -138,7 +138,7 @@ export function AdminDashboard() {
               { h: "Farmer", get: (r) => userName(r.farmer_id) },
               { h: "Crop", get: (r) => r.crop },
               { h: "Qty", get: (r) => `${r.quantity} ${r.unit ?? ""}` },
-              { h: "Sale", get: (r) => `$${Number(r.sale_amount).toFixed(2)}` },
+              { h: "Sale", get: (r) => `UGX ${Number(r.sale_amount).toLocaleString()}` },
               { h: "Date", get: (r) => new Date(r.harvested_at).toLocaleDateString() },
             ]}
           />
@@ -153,7 +153,7 @@ export function AdminDashboard() {
             columns={[
               { h: "Recipient", get: (r) => userName(r.recipient_id) },
               { h: "Type", get: (r) => <span className="capitalize">{r.recipient_type}</span> },
-              { h: "Amount", get: (r) => `$${Number(r.amount).toFixed(2)}` },
+              { h: "Amount", get: (r) => `UGX ${Number(r.amount).toLocaleString()}` },
               { h: "Date", get: (r) => new Date(r.paid_at).toLocaleDateString() },
             ]}
           />
@@ -238,7 +238,7 @@ function SupplyForm({ farmers, onCreated }: { farmers: Profile[]; onCreated: () 
           <div><Label>Item</Label><Input value={item} onChange={(e) => setItem(e.target.value)} required /></div>
           <div><Label>Qty</Label><Input type="number" step="0.01" value={qty} onChange={(e) => setQty(e.target.value)} required /></div>
           <div><Label>Unit</Label><Input value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="kg, bags…" /></div>
-          <div><Label>Value ($)</Label><Input type="number" step="0.01" value={value} onChange={(e) => setValue(e.target.value)} /></div>
+          <div><Label>Value (UGX)</Label><Input type="number" step="1000" value={value} onChange={(e) => setValue(e.target.value)} /></div>
           <Button type="submit" disabled={busy || !farmer} className="md:col-span-5 md:w-fit">{busy ? "Saving…" : "Allocate"}</Button>
         </form>
       </CardContent>
@@ -290,7 +290,7 @@ function HarvestForm({ farmers, onCreated }: { farmers: Profile[]; onCreated: ()
           <div><Label>Crop</Label><Input value={crop} onChange={(e) => setCrop(e.target.value)} required /></div>
           <div><Label>Qty</Label><Input type="number" step="0.01" value={qty} onChange={(e) => setQty(e.target.value)} required /></div>
           <div><Label>Unit</Label><Input value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="kg, tons…" /></div>
-          <div><Label>Sale ($)</Label><Input type="number" step="0.01" value={sale} onChange={(e) => setSale(e.target.value)} required /></div>
+          <div><Label>Sale (UGX)</Label><Input type="number" step="1000" value={sale} onChange={(e) => setSale(e.target.value)} required /></div>
           <Button type="submit" disabled={busy || !farmer} className="md:col-span-5 md:w-fit">{busy ? "Saving…" : "Record"}</Button>
         </form>
       </CardContent>
@@ -349,7 +349,7 @@ function PayoutForm({ farmers, investors, onCreated }: { farmers: Profile[]; inv
               <SelectContent>{list.map((f) => <SelectItem key={f.id} value={f.id}>{f.full_name || f.id.slice(0,8)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
-          <div><Label>Amount ($)</Label><Input type="number" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} required /></div>
+          <div><Label>Amount (UGX)</Label><Input type="number" step="1000" value={amount} onChange={(e) => setAmount(e.target.value)} required /></div>
           <div><Label>Notes</Label><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
           <Button type="submit" disabled={busy || !recipient} className="md:col-span-4 md:w-fit">{busy ? "Saving…" : "Issue payout"}</Button>
         </form>
