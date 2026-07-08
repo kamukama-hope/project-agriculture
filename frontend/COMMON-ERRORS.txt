@@ -1,0 +1,129 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║              COMMON ERRORS & SOLUTIONS                           ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "npm is not recognized"
+
+CAUSE: PowerShell execution policy blocking npm
+
+SOLUTION:
+   Use Command Prompt (cmd) instead of PowerShell
+   
+   OR bypass PowerShell:
+   powershell -ExecutionPolicy Bypass
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Cannot find module '@prisma/client'"
+
+CAUSE: Prisma client not generated
+
+SOLUTION:
+   cd C:\Users\lenovo\Desktop\agrolink-source\frontend
+   node_modules\.bin\prisma generate
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "mysql is not recognized"
+
+CAUSE: MySQL not installed or not in PATH
+
+SOLUTION:
+   1. Install XAMPP from: https://www.apachefriends.org/
+   2. Start MySQL in XAMPP Control Panel
+   3. Create database: CREATE DATABASE agrolink;
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Can't connect to MySQL server"
+
+CAUSE: MySQL service not running
+
+SOLUTION:
+   If using XAMPP:
+   - Open XAMPP Control Panel
+   - Click "Start" next to MySQL
+   
+   If using standalone MySQL:
+   - Open Services (services.msc)
+   - Find "MySQL80" or "MySQL"
+   - Click "Start"
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Port 5173 is already in use"
+
+CAUSE: Another Vite server is running
+
+SOLUTION:
+   1. Close other terminal windows
+   2. Kill process:
+      netstat -ano | findstr :5173
+      taskkill /PID <process_id> /F
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Database 'agrolink' doesn't exist"
+
+CAUSE: Database not created in MySQL
+
+SOLUTION:
+   mysql -u root -e "CREATE DATABASE agrolink"
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Failed to load module"
+
+CAUSE: Dependencies not installed
+
+SOLUTION:
+   cd C:\Users\lenovo\Desktop\agrolink-source\frontend
+   npm install
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: Browser shows blank page
+
+CAUSE: JavaScript errors or build issues
+
+SOLUTION:
+   1. Open browser DevTools (F12)
+   2. Check Console tab for errors
+   3. Restart dev server
+   4. Clear browser cache (Ctrl+Shift+R)
+
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "EADDRINUSE" or "Address already in use"
+
+CAUSE: Port 5173 occupied
+
+SOLUTION:
+   Change port in vite.config.ts or kill existing process
+
+══════════════════════════════════════════════════════════════════
+
+✅ GENERAL TROUBLESHOOTING STEPS:
+
+1. Close all terminals
+2. Restart MySQL (XAMPP)
+3. Open NEW Command Prompt (not PowerShell)
+4. Run:
+   cd C:\Users\lenovo\Desktop\agrolink-source\frontend
+   node_modules\.bin\prisma generate
+   node_modules\.bin\vite dev
+
+══════════════════════════════════════════════════════════════════
+
+📊 VERIFY EVERYTHING IS WORKING:
+
+Check Node: node --version
+Check MySQL: mysql --version (from XAMPP shell)
+Check Files: dir node_modules\.bin
+Check DB: mysql -u root -e "SHOW DATABASES"
+
+══════════════════════════════════════════════════════════════════

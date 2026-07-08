@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLink QR Code</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 {
+            color: #333;
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+        .subtitle {
+            color: #666;
+            margin: 0 0 30px 0;
+            font-size: 1rem;
+        }
+        #qrcode {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #f0f9ff;
+            border: 2px solid #3b82f6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #1e40af;
+        }
+        .url {
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1e40af;
+            word-break: break-all;
+        }
+        .instructions {
+            text-align: left;
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .instructions li {
+            margin: 10px 0;
+        }
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #764ba2;
+        }
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 AgroLink QR Code</h1>
+        <p class="subtitle">Scan to access the application</p>
+        <div class="badge">Uganda Edition - UGX Currency</div>
+        
+        <div id="qrcode"></div>
+        
+        <div class="info">
+            <p style="margin: 0 0 10px 0; font-weight: bold;">Access URL:</p>
+            <p class="url" id="url">Loading...</p>
+        </div>
+
+        <div class="instructions">
+            <p style="font-weight: bold; color: #333;">📱 How to use:</p>
+            <ol>
+                <li>Open your phone's camera app</li>
+                <li>Point it at the QR code</li>
+                <li>Tap the notification that appears</li>
+                <li>AgroLink will open in your browser!</li>
+            </ol>
+        </div>
+
+        <button class="button" onclick="downloadQR()">📥 Download QR Code</button>
+        <button class="button" onclick="printQR()">🖨️ Print QR Code</button>
+        <button class="button" onclick="copyURL()">📋 Copy URL</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        // Get the current URL (will be the server's URL)
+        const protocol = window.location.protocol;
+        const host = window.location.hostname;
+        const port = window.location.port || (protocol === 'https:' ? '443' : '80');
+        
+        // For local development, use the Vite server port
+        let appURL;
+        if (host === 'localhost' || host === '127.0.0.1') {
+            appURL = `${protocol}//${host}:8081`;
+        } else {
+            appURL = `${protocol}//${host}${port !== '80' && port !== '443' ? ':' + port : ''}`;
+        }
+
+        // Display the URL
+        document.getElementById('url').textContent = appURL;
+
+        // Generate QR Code
+        QRCode.toCanvas(
+            document.getElementById('qrcode'),
+            appURL,
+            {
+                width: 300,
+                margin: 2,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            },
+            function (error) {
+                if (error) console.error(error);
+            }
+        );
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = 'agrolink-qrcode.png';
+            link.href = url;
+            link.click();
+        }
+
+        function printQR() {
+            window.print();
+        }
+
+        function copyURL() {
+            navigator.clipboard.writeText(appURL).then(() => {
+                alert('✓ URL copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>

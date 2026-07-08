@@ -1,0 +1,80 @@
+╔══════════════════════════════════════════════════════════╗
+║                                                          ║
+║         AGROLINK - QUICK START GUIDE                     ║
+║         Localized for Uganda (UGX Currency)              ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝
+
+✅ ALL CODE IS READY - NO ERRORS
+✅ DATABASE: MySQL configured
+✅ CURRENCY: Uganda Shillings (UGX)
+✅ DEPENDENCIES: Installed
+
+══════════════════════════════════════════════════════════
+
+🚀 TO START THE SERVER:
+
+Double-click: START-SERVER.bat (in this folder)
+
+OR on your Desktop: RUN-AGROLINK.bat
+
+══════════════════════════════════════════════════════════
+
+⚠️ BEFORE STARTING - IMPORTANT:
+
+1. MySQL must be running on localhost:3306
+
+2. Create the database (if it doesn't exist):
+   Open MySQL and run:
+   
+   CREATE DATABASE agrolink;
+
+3. Your connection string (.env file):
+   DATABASE_URL="mysql://root:@localhost:3306/agrolink"
+
+══════════════════════════════════════════════════════════
+
+📱 WHAT HAPPENS WHEN IT STARTS:
+
+1. Prisma generates database client
+2. Vite starts development server
+3. Browser opens to: http://localhost:5173
+
+══════════════════════════════════════════════════════════
+
+🇺🇬 FEATURES (Uganda-Localized):
+
+✓ All amounts in UGX (Uganda Shillings)
+✓ Format: UGX 1,000,000 (with commas)
+✓ Input fields accept thousands (1000, 5000, etc.)
+✓ Marketing content mentions Uganda
+✓ Three user types: Farmer, Investor, Admin
+
+══════════════════════════════════════════════════════════
+
+🔧 IF YOU SEE ERRORS:
+
+1. "Cannot find module" → Run: npm install
+2. "Prisma error" → Check MySQL is running
+3. "Port in use" → Close other servers on port 5173
+
+══════════════════════════════════════════════════════════
+
+📊 TEST THE APP:
+
+1. Create account (first user becomes admin automatically)
+2. Sign in
+3. See your role-based dashboard
+4. Test creating investments/supplies/harvests
+
+══════════════════════════════════════════════════════════
+
+💡 MANUAL START (if batch files don't work):
+
+Open Command Prompt (cmd) and run:
+
+cd C:\Users\lenovo\Desktop\agrolink-source\frontend
+node_modules\.bin\prisma generate
+node_modules\.bin\vite dev
+
+══════════════════════════════════════════════════════════
